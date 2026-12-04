@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Honest, easy-to-read video game reviews from Respawn Reviews."
+    />
+    <title>Respawn Reviews | Contact</title>
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script src="scroll-reveal.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <a class="wordmark" href="#home" aria-label="Respawn Reviews home"
+        >RESPAWN<span>REVIEWS</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="respawnReviews.html">Home</a>
+        <a href="respawnReviews.html#reviews">Reviews</a>
+        <a href="respawnReviews.html#about">About</a>
+        <a href="topPicks.html">Top Picks</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+    <!-- Foundation created by Github Copilot -->
+    <main>
+      <section class="content-section" id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h1>Contact Respawn Reviews</h1>
+        </div>
+        <p class="intro">
+          Have a question, feedback, or a game you think we should play? We
+          would love to hear from you.
+        </p>
+        <form action="#" method="get" class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="yourname@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Your message here..."
+              required
+            ></textarea>
+          </div>
+
+          <fieldset class="platform-options">
+            <legend>Select a platform</legend>
+            <div>
+              <input type="radio" id="pc" name="platform" value="pc" required />
+              <label for="pc">PC</label>
+              <input
+                type="radio"
+                id="playstation"
+                name="platform"
+                value="playstation"
+              />
+              <label for="playstation">PlayStation</label>
+              <input type="radio" id="xbox" name="platform" value="xbox" />
+              <label for="xbox">Xbox</label>
+              <input type="radio" id="switch" name="platform" value="switch" />
+              <label for="switch">Nintendo Switch</label>
+              <input type="radio" id="mobile" name="platform" value="mobile" />
+              <label for="mobile">Mobile</label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="game-title">Game Title</label>
+              <input type="text" id="game-title" name="game-title" required />
+            </div>
+            <div class="form-field">
+              <label for="rating">Rating (1-10)</label>
+              <input
+                type="number"
+                id="rating"
+                name="rating"
+                min="1"
+                max="10"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="button">
+            Send Message <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Respawn Reviews</p>
+    </footer>
+  </body>
+</html>

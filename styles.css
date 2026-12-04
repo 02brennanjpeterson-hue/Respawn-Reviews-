@@ -1,0 +1,566 @@
+/* Neon-retro theme */
+/* Completely overhauled old theme and replaced it with a "Retro" gaming vibe. Came up with the idea myself but had Claude and Copilot walk me through new concepts and how to use them */
+
+
+/* Color palette and fonts. Added more colors and font definitions to clean up code. This way no colors are hard-coded and can be easily modified and reused */
+:root {
+  --bg: #09051a;
+  --bg-deep: #05030e;
+  --surface: #17102d;
+  --surface-bright: #211443;
+  --border: #59358d;
+  --border-hot: #ff48d7;
+  --text: #f7efff;
+  --text-muted: #bbaed1;
+  --heading: #ffffff;
+  --accent: #ff43d7;
+  --accent-alt: #9d63ff;
+  --cyan: #55e6ff;
+  --shadow-dark: #241344;
+  --shadow-purple: #6826a8;
+  --score-shadow: #532b84;
+  --title-shadow: #3a1e68;
+  --accent-deep: #d238ff;
+  --text-placeholder: #817491;
+  --highlight-text: #ffd9f7;
+  --font-display: "Impact", "Arial Black", sans-serif;
+  --font-body: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(157, 99, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 99, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(
+      circle at 78% 8%,
+      rgba(255, 67, 215, 0.16),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 12% 44%,
+      rgba(85, 230, 255, 0.07),
+      transparent 22rem
+    ),
+    var(--bg);
+  background-size:
+    32px 32px,
+    32px 32px,
+    auto,
+    auto,
+    auto;
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+.site-header,
+main,
+footer {
+  width: min(980px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.wordmark {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-shadow:
+    2px 2px 0 var(--accent-alt),
+    4px 4px 0 rgba(255, 67, 215, 0.35);
+}
+
+.wordmark span {
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+nav a,
+footer a,
+.contact-section a {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  position: relative;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"],
+.contact-section a:hover {
+  color: var(--accent);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+nav a:hover::after,
+nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  min-height: 480px;
+  padding: 52px 0;
+}
+
+.hero-copy,
+.hero-art {
+  flex: 1;
+}
+
+.hero-art {
+  text-align: center;
+}
+
+.hero-art img {
+  width: min(100%, 360px);
+  filter: drop-shadow(0 0 12px rgba(255, 67, 215, 0.45))
+    drop-shadow(16px 18px 0 rgba(157, 99, 255, 0.12));
+}
+
+.hero-art p {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px;
+}
+/* Added a HIGH SCORE sticker to the Witcher 3 review card. Used position: absolute */
+.card-badge {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  padding: 10px 14px;
+  border-bottom-left-radius: 4px;
+  background: var(--accent);
+  transform: rotate(12deg);
+  box-shadow:
+    4px 4px 0 var(--shadow-purple),
+    0 0 18px rgba(255, 67, 215, 0.24);
+  border-radius: 4px;
+}
+
+.eyebrow,
+.card-label {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.press-start {
+  color: var(--accent);
+  animation: blink 1.5s steps(2) infinite;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.025em;
+}
+
+h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(3rem, 8vw, 5.6rem);
+  text-transform: uppercase;
+  text-shadow:
+    4px 4px 0 var(--title-shadow),
+    7px 7px 0 rgba(255, 67, 215, 0.45);
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+h3 {
+  margin: 8px 0 12px;
+  color: var(--heading);
+  font-size: 1.35rem;
+}
+
+.intro,
+.review-card p,
+.about-strip > p,
+.contact-section p {
+  color: var(--text-muted);
+}
+
+.button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  box-shadow:
+    4px 4px 0 var(--shadow-purple),
+    0 0 18px rgba(255, 67, 215, 0.24);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.button:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow:
+    4px 4px 0 var(--shadow-purple),
+    0 0 22px rgba(85, 230, 255, 0.32);
+  color: var(--bg-deep);
+  transform: translate(-2px, -2px);
+}
+
+.content-section,
+.about-strip,
+.contact-section {
+  margin: 28px 0;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.review-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background:
+    linear-gradient(135deg, rgba(255, 67, 215, 0.05), transparent 42%),
+    var(--surface);
+  box-shadow:
+    8px 8px 0 var(--shadow-dark),
+    0 0 24px rgba(157, 99, 255, 0.08);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.review-card:hover,
+.js .review-card[data-reveal].is-visible:hover {
+  border-color: var(--border-hot);
+  box-shadow:
+    10px 10px 0 var(--shadow-dark),
+    0 0 28px rgba(255, 67, 215, 0.16);
+  transform: translateY(-4px);
+}
+
+.review-score {
+  min-width: 92px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 3px 3px 0 var(--score-shadow);
+}   
+
+.review-score span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-shadow: none;
+}
+
+.review-card mark {
+  background: rgba(255, 67, 215, 0.18);
+  color: var(--highlight-text);
+}
+
+.about-strip {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.about-strip > * {
+  flex: 1;
+}
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-section a {
+  color: var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+}
+
+.contact-form {
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--shadow-dark),
+    0 0 24px rgba(157, 99, 255, 0.08);
+  text-align: left;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-field label,
+.platform-options legend {
+  margin-bottom: 7px;
+  color: var(--heading);
+  font-size: 0.82rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.form-field input,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid rgba(255, 67, 215, 0.22);
+  box-shadow: 0 0 14px rgba(255, 67, 215, 0.12);
+}
+
+.platform-options {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+
+.platform-options div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.platform-options label {
+  color: var(--text-muted);
+}
+
+.platform-options input {
+  accent-color: var(--accent);
+}
+
+.contact-form .button {
+  border: 1px solid var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.page-image {
+  display: block;
+  max-width: 100%;
+  width: 620px;
+  margin: 24px auto;
+  border: 1px solid var(--border);
+  box-shadow:
+    10px 10px 0 var(--shadow-dark),
+    0 0 28px rgba(255, 67, 215, 0.12);
+  filter: saturate(0.85) contrast(1.08) hue-rotate(315deg);
+}
+
+.review-card + .review-card {
+  margin-top: 18px;
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+.js [data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+.js [data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-copy,
+  .hero-art {
+    flex: none;
+  }
+}
+@media (max-width: 700px) {
+  .site-header,
+  .hero,
+  .review-card,
+  .about-strip,
+  .form-row,
+  footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .site-header,
+  footer {
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 10px 16px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 36px 0;
+  }
+
+  .hero-art {
+    margin-top: 12px;
+  }
+
+  .review-score {
+    min-width: 0;
+    text-align: left;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .press-start,
+  .js [data-reveal] {
+    animation: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .review-card,
+  .button,
+  nav a::after {
+    transition: none;
+  }
+}
