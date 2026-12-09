@@ -10,6 +10,7 @@
     <title>Respawn Reviews | Contact</title>
     <link rel="stylesheet" href="styles.css?v=5" />
     <script src="scroll-reveal.js" defer></script>
+    <script src="respawn.js" defer></script>
   </head>
   <body>
     <header class="site-header" id="home">
@@ -35,7 +36,7 @@
           Have a question, feedback, or a game you think we should play? We
           would love to hear from you.
         </p>
-        <form action="#" method="get" class="contact-form">
+        <form action="#" method="get" class="contact-form" id="contactForm">
           <div class="form-row">
             <div class="form-field">
               <label for="name">Name</label>
@@ -107,6 +108,7 @@
             Send Message <span aria-hidden="true">→</span>
           </button>
         </form>
+        <p id="namePreview" aria-live="polite"></p>
       </section>
     </main>
     <footer>

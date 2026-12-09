@@ -256,6 +256,35 @@ h3 {
   color: var(--text-muted);
 }
 
+.glow__Btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  box-shadow:
+    4px 4px 0 var(--shadow-purple),
+    0 0 18px rgba(255, 67, 215, 0.24);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.glow__Btn:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow:
+    4px 4px 0 var(--shadow-purple),
+    0 0 22px rgba(85, 230, 255, 0.32);
+  color: var(--bg-deep);
+  transform: translate(-2px, -2px);
+}
+
 .button {
   display: inline-block;
   margin-top: 8px;
@@ -375,6 +404,11 @@ h3 {
   text-align: left;
 }
 
+#namePreview {
+  color: #ff2bd6;
+  margin-top: 1rem;
+}
+
 .form-row {
   display: flex;
   gap: 20px;
@@ -492,6 +526,10 @@ footer {
   transform: translate(0, 0);
 }
 
+.glow {
+  box-shadow: 0 0 20px #ff2bd6, 0 0 40px #ff2bd6;
+  transition: box-shadow 0.3s;
+}
 @media (max-width: 1024px) {
   .hero {
     flex-direction: column;
