@@ -91,3 +91,18 @@ if (contactForm && nameInput && namePreview) {
     contactForm.reset();
   });
 }
+
+/* ---------- 5. Welcome pop-up (home page) ---------- */
+
+// Only the home page has the glow button, so the pop-ups only run there
+if (glowBtn) {
+  // prompt() returns the text typed in, or null if the user clicks Cancel
+  let visitorName = prompt("Welcome to " + siteName + "! What is your name?");
+
+  // confirm() returns true for OK and false for Cancel
+  if (visitorName && confirm("Is " + visitorName + " correct?")) {
+    alert("Hello, " + visitorName + "! Enjoy the site.");
+  } else {
+    alert("Hello, Player One! Enjoy the site.");
+  }
+}
