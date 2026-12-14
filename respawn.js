@@ -94,8 +94,9 @@ if (contactForm && nameInput && namePreview) {
 
 /* ---------- 5. Welcome pop-up (home page) ---------- */
 
-// Only the home page has the glow button, so the pop-ups only run there
-if (glowBtn) {
+// Only the home page has the glow button, so the pop-ups only run there.
+// localStorage remembers the visitor after a refresh, so they are only asked once
+if (glowBtn && !localStorage.getItem("hasBeenWelcomed")) {
   // prompt() returns the text typed in, or null if the user clicks Cancel
   let visitorName = prompt("Welcome to " + siteName + "! What is your name?");
 
@@ -105,4 +106,7 @@ if (glowBtn) {
   } else {
     alert("Hello, Player One! Enjoy the site.");
   }
+
+  // Save a note in the browser so the pop-ups are skipped next time
+  localStorage.setItem("hasBeenWelcomed", "true");
 }
